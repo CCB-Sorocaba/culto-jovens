@@ -3,283 +3,228 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Culto para Jovens · Sábado, 12/12/2026 às 19h30 · CCB Ipanema das Pedras, Sorocaba">
-<meta property="og:title" content="Culto para Jovens · 12/12 às 19h30">
-<meta property="og:description" content="CCB Ipanema das Pedras · Rua Laura Maiello Kook, 10 – Jardim Novo Mundo, Sorocaba">
+<meta name="description" content="Culto para Jovens Â· SÃ¡bado, 12/12/2026 Ã s 19h30 Â· CCB Ipanema das Pedras, Sorocaba">
+<meta property="og:title" content="Culto para Jovens Â· 12/12 Ã s 19h30">
+<meta property="og:description" content="CCB Ipanema das Pedras Â· Rua Laura Maiello Kook, 10 â€“ Jardim Novo Mundo, Sorocaba">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ccb-sorocaba.github.io/culto-jovens/">
 <meta property="og:image" content="https://ccb-sorocaba.github.io/culto-jovens/preview.jpg">
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="1067">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#071f5c">
+<meta name="theme-color" content="#111a4d">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Culto para Jovens 12.12</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap">
 <style>
-/* Layout: coluna de celular — foto da igreja como cenário, título no céu, figurinhas arrastáveis, ingresso destacável embaixo */
+/* Layout: capa em tela cheia com a foto e "Toque para abrir"; ao abrir, a capa sobe e revela o cartão azul com data, local, versículo, contagem e confirmação */
 :root{
-  --sky:#0b3ea8; --sky-deep:#071f5c; --ink:#0a1838; --paper:#f5f7ff;
-  --sun:#ffd43b; --pop:#ff4fa0; --mute:#5a6890;
-  --f-display:"Unbounded","Arial Black",system-ui,sans-serif;
-  --f-body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-hand:"Permanent Marker","Comic Sans MS",cursive;
+  --navy:#1b2766; --navy-deep:#111a4d; --ink:#0b1238; --white:#ffffff;
+  --sun:#ffd83d; --pop:#ff3d9a; --glass:rgba(255,255,255,.08); --line:rgba(255,255,255,.55);
+  --f-display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --f-body:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Space Mono",ui-monospace,Consolas,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html,body{background:var(--sky-deep);color:var(--paper)}
-body{font-family:var(--f-body);font-size:16px;line-height:1.5;min-height:100%;overflow-x:hidden}
-.backdrop{position:fixed;inset:0;background:url(foto.webp) center/cover;filter:blur(28px) saturate(1.3) brightness(.55);transform:scale(1.2);z-index:0}
-main{position:relative;z-index:1;max-width:460px;margin:0 auto;padding-block:20px 40px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  display:flex;flex-direction:column;gap:18px}
+html,body{background:var(--navy-deep);color:var(--white)}
+body{font-family:var(--f-body);font-size:16px;line-height:1.45;overflow-x:hidden}
+body.locked{overflow:hidden}
 
-/* ---------- HERO ---------- */
-.hero{position:relative;width:100%;aspect-ratio:738/1200;max-width:100%;border-radius:26px;overflow:hidden;
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.6);background:var(--sky);touch-action:pan-y}
-.hero .photo{position:absolute;left:0;width:100%;top:-15.42%;height:133.34%;object-fit:cover;user-select:none;pointer-events:none;
-  transition:transform .3s ease-out;will-change:transform}
-.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(7,31,92,.75));pointer-events:none}
-.kicker{position:absolute;top:5%;left:6%;font-family:var(--f-hand);font-size:clamp(15px,4.4vw,19px);color:var(--sun);transform:rotate(-4deg);margin:0}
-.title{position:absolute;top:13%;left:5%;right:5%;margin:0;font-family:var(--f-display);font-weight:900;line-height:.86;
-  text-transform:uppercase;transform:rotate(-7deg);transform-origin:left top;letter-spacing:-.02em;text-wrap:balance}
-.hero{container-type:inline-size}
-.title .a{display:block;font-size:7.4cqw;font-weight:600;letter-spacing:.02em}
-.title .b{display:block;font-size:16cqw;color:#fff;-webkit-text-stroke:0;text-shadow:5px 5px 0 var(--pop)}
-.sticker{position:absolute;cursor:grab;user-select:none;touch-action:none;z-index:3;font-family:var(--f-display);
-  transition:box-shadow .2s, scale .2s;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
-.sticker:active,.sticker.drag{cursor:grabbing;scale:1.08}
-.sticker:focus-visible{outline:3px dashed var(--sun);outline-offset:4px}
-.s-date{width:31%;aspect-ratio:1;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-content:center;text-align:center;
-  font-weight:900;line-height:.95;font-size:clamp(17px,5.6vw,26px);left:62%;top:60%;rotate:12deg}
-.s-date small{display:block;font-family:var(--f-body);font-weight:800;font-size:.42em;letter-spacing:.14em;margin-top:4px}
-.s-time{background:var(--pop);color:#fff;padding:.35em .8em;border-radius:999px;font-weight:800;font-size:clamp(18px,5.6vw,26px);left:6%;top:76%;rotate:-8deg}
-.s-tag{background:#fff;color:var(--sky);padding:.4em .7em;border-radius:6px;font-weight:800;font-size:clamp(11px,3.3vw,14px);letter-spacing:.06em;left:8%;top:63%;rotate:5deg}
-.hint{position:absolute;bottom:3%;right:5%;z-index:2;margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-weight:600}
+/* fundo do cartão: foto bem apagada */
+.bg{position:fixed;inset:0;z-index:0;background:url(foto.webp) center/cover;filter:blur(22px) saturate(1.2) brightness(.35);transform:scale(1.2)}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,39,102,.75),rgba(17,26,77,.92))}
 
-/* ---------- TICKET ---------- */
-.ticket{background:var(--paper);color:var(--ink);border-radius:22px;position:relative;overflow:hidden}
-.ticket .row{padding:20px 22px}
-.cut{position:relative;height:0;border-top:2px dashed #c4cbe6;margin:0 18px}
-.cut::before,.cut::after{content:"";position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:var(--sky-deep)}
-.cut::before{left:-32px}.cut::after{right:-32px}
-.label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
-.when{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.when .big{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,7.5vw,32px);letter-spacing:-.02em;margin:0;line-height:1}
-.when .day{font-weight:700;color:var(--sky);margin:4px 0 0}
-.when .hour{font-family:var(--f-display);font-weight:800;font-size:clamp(22px,6.6vw,28px);background:var(--sun);padding:.15em .45em;border-radius:10px;margin:0;line-height:1.1}
-.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
-.count div{background:var(--sky);color:#fff;border-radius:14px;padding:10px 4px 8px;text-align:center}
-.count b{display:block;font-family:var(--f-display);font-weight:800;font-size:clamp(20px,6vw,26px);font-variant-numeric:tabular-nums;line-height:1.1}
-.count span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:600}
-.count-done{margin:14px 0 0;font-family:var(--f-display);font-weight:800;color:var(--pop)}
-.place{font-family:var(--f-display);font-weight:800;font-size:19px;margin:0;line-height:1.2}
-.addr{margin:6px 0 14px;color:#2c3a66;user-select:all}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{appearance:none;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 14px/1 var(--f-body);padding:11px 14px;border-radius:999px;
-  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:transform .15s, background .15s}
-.btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--sun)}
-.btn:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
-.btn.solid{background:var(--ink);color:var(--paper)}
-.btn.solid:hover{background:var(--sky)}
-.toast{font-size:13px;font-weight:700;color:var(--sky);margin:10px 0 0;min-height:1.2em}
+/* ---------- CAPA ---------- */
+.cover{position:fixed;inset:0;z-index:20;display:flex;justify-content:center;background:var(--navy-deep);
+  transition:transform .75s cubic-bezier(.7,0,.2,1), opacity .75s ease}
+.cover.gone{transform:translateY(-104%);pointer-events:none}
+.cover-in{position:relative;width:100%;max-width:480px;height:100%;overflow:hidden}
+.cover-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;transform:scale(1.42);transform-origin:50% 48%;
+  animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.5) translate(-2%,1%)}}
+.cover-in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,26,77,.1) 0%,rgba(17,26,77,.15) 40%,rgba(17,26,77,.55) 75%,rgba(17,26,77,.85) 100%);pointer-events:none}
+.cover-content{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top,0px) + 24px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 40px) max(22px,env(safe-area-inset-left,0px))}
+.tag{align-self:flex-end;background:var(--sun);color:var(--ink);font:700 clamp(15px,4.4vw,19px)/1 var(--f-mono);letter-spacing:.04em;
+  padding:12px 16px;border-radius:12px;rotate:-4deg;margin-top:7%;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.big-title{margin:auto 0 0;font-family:var(--f-display);font-weight:400;line-height:.9;font-size:clamp(58px,18vw,86px);letter-spacing:.01em;text-transform:uppercase}
+.big-title span{display:block}
+.big-title .w{color:#fff;text-shadow:3px 3px 0 var(--pop),-1px -1px 0 var(--pop),1px -1px 0 var(--pop),-1px 1px 0 var(--pop)}
+.big-title .y{color:var(--sun);text-shadow:4px 4px 0 rgba(11,18,56,.85)}
+.sub{margin:14px 0 0;font-weight:700;font-size:clamp(17px,5vw,21px);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.open{margin:auto auto 0;display:flex;flex-direction:column;align-items:center;gap:12px;background:none;border:0;color:#fff;cursor:pointer;font:700 16px var(--f-body);padding:8px}
+.open .dot{width:96px;height:96px;border-radius:50%;background:var(--pop);display:grid;place-items:center;font-size:40px;
+  box-shadow:0 0 0 0 rgba(255,61,154,.6);animation:pulse 1.8s ease-out infinite}
+.open:focus-visible .dot{outline:3px solid var(--sun);outline-offset:5px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,61,154,.6)}70%{box-shadow:0 0 0 26px rgba(255,61,154,0)}100%{box-shadow:0 0 0 0 rgba(255,61,154,0)}}
+.cover .big-title,.cover .sub,.cover .tag{animation:rise .8s cubic-bezier(.2,1.3,.4,1) both}
+.cover .sub{animation-delay:.15s}.cover .tag{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
 
-/* ---------- VERSE ---------- */
-.verse{position:relative;background:var(--sun);color:var(--ink);border-radius:22px;padding:26px 22px 22px;rotate:-1.5deg;margin:4px 4px 0}
-.verse::before{content:"“";position:absolute;top:-34px;left:14px;font-family:var(--f-display);font-weight:900;font-size:96px;color:var(--pop);line-height:1}
-.verse p{font-family:var(--f-hand);font-size:clamp(21px,6vw,26px);line-height:1.25;margin:0;text-wrap:balance}
-.verse cite{display:block;margin-top:12px;font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
-
-/* ---------- RSVP ---------- */
-.rsvp{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding-top:6px}
-.go{appearance:none;border:0;cursor:pointer;background:var(--pop);color:#fff;font:900 clamp(17px,5vw,20px)/1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;
-  padding:20px 28px;border-radius:999px;box-shadow:0 6px 0 #b0216a;transition:transform .1s, box-shadow .1s;width:100%}
-.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b0216a}
-.go:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
-.go.on{background:var(--sun);color:var(--ink);box-shadow:0 6px 0 #b8921a}
-.rsvp p{margin:0;font-size:14px;opacity:.85}
-.share{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.share .btn{border-color:var(--paper);color:var(--paper)}
-.share .btn:hover{color:var(--ink)}
-footer{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-top:8px}
+/* ---------- CARTÃO ---------- */
+main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding-block:28px 48px;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:20px}
+.card-title{margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(34px,10vw,44px);line-height:.95;text-transform:uppercase;
+  color:#fff;text-shadow:3px 3px 0 var(--pop),-1px -1px 0 var(--pop),1px -1px 0 var(--pop),-1px 1px 0 var(--pop)}
+.date{margin:-4px 0 0;font-family:var(--f-display);font-weight:400;font-size:clamp(84px,27vw,120px);line-height:.95;color:var(--sun);text-shadow:5px 5px 0 var(--pop)}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:-6px}
+.pill{border-radius:14px;padding:9px 16px;font-weight:700;font-size:18px;line-height:1.1}
+.pill.w{background:#fff;color:var(--ink)}
+.pill.p{background:var(--pop);color:#fff}
+.place{margin:0;font-size:17px}
+.place b{font-size:18px;font-weight:800;display:block}
+.place span{user-select:all}
+.verse{margin:0;border-left:4px solid var(--sun);padding:4px 0 4px 16px}
+.verse p{margin:0;font-weight:700;font-style:italic;font-size:18px;line-height:1.35}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:800;font-size:15px;color:var(--sun)}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.count div{border:1.5px solid var(--line);background:var(--glass);border-radius:16px;padding:12px 4px 10px;text-align:center}
+.count b{display:block;font-family:var(--f-display);font-weight:400;font-size:clamp(28px,8vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-size:14px;opacity:.9}
+.done{margin:0;font-family:var(--f-display);font-size:24px;color:var(--sun)}
+.rsvp{border:2.5px dashed var(--sun);border-radius:22px;padding:22px 18px;display:flex;flex-direction:column;gap:14px;background:rgba(11,18,56,.35)}
+.rsvp input{width:100%;border:0;border-radius:14px;padding:15px 16px;font:500 17px var(--f-body);color:var(--ink);background:#fff}
+.rsvp input::placeholder{color:#8a90a8}
+.rsvp input:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+.yes{appearance:none;border:0;cursor:pointer;border-radius:16px;padding:16px;font:800 18px var(--f-body);color:var(--ink);background:var(--sun);
+  box-shadow:0 5px 0 var(--pop);transition:transform .1s, box-shadow .1s}
+.yes:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pop)}
+.yes:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.thanks{margin:0;text-align:center;font-weight:700;font-size:17px;color:var(--sun);min-height:1.4em}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.act{display:flex;align-items:center;justify-content:center;text-align:center;border:0;cursor:pointer;border-radius:16px;padding:16px 10px;
+  font:600 16px var(--f-body);color:var(--ink);background:#f1f2f8;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .12s}
+.act:hover{transform:translateY(-2px)}
+.act:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.act.full{grid-column:1/-1}
+.toast{margin:-6px 0 0;text-align:center;font-size:14px;font-weight:600;color:var(--sun);min-height:1.2em}
+.reopen{align-self:center;background:none;border:0;color:#fff;opacity:.7;font:600 14px var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+footer{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
-
-@keyframes pop{0%{transform:scale(.6) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
-.s-date,.s-time,.s-tag{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
-.s-time{animation-delay:.15s}.s-tag{animation-delay:.3s}
+main > *{animation:rise .6s ease both}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
 </head>
 <body>
-<div class="backdrop" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
-<main>
-  <section class="hero" id="hero" aria-label="Convite: Culto para Jovens">
-    <img class="photo" id="photo" src="foto.webp" alt="Fachada da Congregação Cristã no Brasil, Ipanema das Pedras, sob céu azul">
-    <p class="kicker">você tá convidado(a) ✦</p>
-    <h1 class="title"><span class="a">Culto para</span><span class="b">Jovens</span></h1>
-    <div class="sticker s-tag" tabindex="0" role="img" aria-label="Ipanema das Pedras">IPANEMA DAS PEDRAS</div>
-    <div class="sticker s-date" tabindex="0" role="img" aria-label="12 de dezembro de 2026">12.12<small>2026</small></div>
-    <div class="sticker s-time" tabindex="0" role="img" aria-label="19h30">19h30</div>
-    <p class="hint">arraste as figurinhas ↔</p>
-  </section>
-
-  <article class="ticket" aria-label="Detalhes do culto">
-    <div class="row">
-      <p class="label">Quando</p>
-      <div class="when">
-        <div>
-          <p class="big">12 DEZ 2026</p>
-          <p class="day">Sábado</p>
-        </div>
-        <p class="hour">19h30</p>
-      </div>
-      <div class="count" id="count" aria-live="polite">
-        <div><b id="cd-d">--</b><span>dias</span></div>
-        <div><b id="cd-h">--</b><span>horas</span></div>
-        <div><b id="cd-m">--</b><span>min</span></div>
-        <div><b id="cd-s">--</b><span>seg</span></div>
-      </div>
-      <p class="count-done" id="count-done" hidden></p>
+<div class="cover" id="cover">
+  <div class="cover-in">
+    <img src="foto.webp" alt="Fachada da Congregação Cristã no Brasil, Ipanema das Pedras">
+    <div class="cover-content">
+      <div class="tag">12.12 · 19H30</div>
+      <h1 class="big-title"><span class="w">Culto</span><span class="y">para</span><span class="y">jovens</span></h1>
+      <p class="sub">Você é nosso convidado(a)! 🙌</p>
+      <button class="open" id="open" type="button"><span class="dot" aria-hidden="true">👆</span>Toque para abrir</button>
     </div>
-    <div class="cut" aria-hidden="true"></div>
-    <div class="row">
-      <p class="label">Onde</p>
-      <p class="place">CCB Ipanema das Pedras</p>
-      <p class="addr" id="addr">Rua Laura Maiello Kook, 10 – Jardim Novo Mundo, Sorocaba</p>
-      <div class="btns">
-        <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua%20Laura%20Maiello%20Kook%2C%2010%20-%20Jardim%20Novo%20Mundo%2C%20Sorocaba%20-%20SP">📍 Abrir no mapa</a>
-        <button class="btn" id="copy-addr" type="button">Copiar endereço</button>
-        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Culto%20para%20Jovens&dates=20261212T193000%2F20261212T213000&ctz=America%2FSao_Paulo&location=Rua%20Laura%20Maiello%20Kook%2C%2010%20-%20Jardim%20Novo%20Mundo%2C%20Sorocaba&details=CCB%20Ipanema%20das%20Pedras%20%E2%80%94%20%22Lembra-te%20do%20teu%20Criador%20nos%20dias%20da%20tua%20mocidade...%22%20Eclesiastes%2012%3A1">🗓️ Salvar na agenda</a>
-      </div>
-      <p class="toast" id="toast" role="status"></p>
-    </div>
-  </article>
+  </div>
+</div>
 
+<main id="main">
+  <h2 class="card-title">Culto para<br>jovens</h2>
+  <p class="date">12.12</p>
+  <div class="pills"><span class="pill w">Sábado · 2026</span><span class="pill p">19h30</span></div>
+  <p class="place"><b>📍 CCB Ipanema das Pedras</b><span id="addr">Rua Laura Maiello Kook, 10<br>Jardim Novo Mundo, Sorocaba</span></p>
   <blockquote class="verse">
-    <p>Lembra-te do teu Criador nos dias da tua mocidade...</p>
+    <p>“Lembra-te do teu Criador nos dias da tua mocidade...”</p>
     <cite>Eclesiastes 12:1</cite>
   </blockquote>
+  <div class="count" id="count" aria-live="polite">
+    <div><b id="cd-d">--</b><span>dias</span></div>
+    <div><b id="cd-h">--</b><span>horas</span></div>
+    <div><b id="cd-m">--</b><span>min</span></div>
+    <div><b id="cd-s">--</b><span>seg</span></div>
+  </div>
+  <p class="done" id="done" hidden></p>
 
-  <section class="rsvp" aria-label="Confirmar presença">
-    <button class="go" id="go" type="button" aria-pressed="false">Eu vou! 🙌</button>
-    <p id="go-msg">Toca aí pra confirmar e chama a galera.</p>
-    <div class="share">
-      <a class="btn" id="wa" target="_blank" rel="noopener" href="#">Mandar no WhatsApp</a>
-      <button class="btn" id="copy-inv" type="button">Copiar convite</button>
-    </div>
-  </section>
+  <form class="rsvp" id="rsvp">
+    <label for="nome" class="sr" hidden>Seu nome</label>
+    <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" maxlength="40">
+    <button class="yes" id="yes" type="submit">Eu vou! 🎉</button>
+    <p class="thanks" id="thanks" role="status"></p>
+  </form>
 
+  <div class="actions">
+    <a class="act" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua%20Laura%20Maiello%20Kook%2C%2010%20-%20Jardim%20Novo%20Mundo%2C%20Sorocaba%20-%20SP">Ver no mapa</a>
+    <a class="act" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Culto%20para%20Jovens&dates=20261212T193000%2F20261212T213000&ctz=America%2FSao_Paulo&location=CCB%20Ipanema%20das%20Pedras%20-%20Rua%20Laura%20Maiello%20Kook%2C%2010%20-%20Jardim%20Novo%20Mundo%2C%20Sorocaba&details=%22Lembra-te%20do%20teu%20Criador%20nos%20dias%20da%20tua%20mocidade...%22%20Eclesiastes%2012%3A1">Salvar na agenda</a>
+    <a class="act full" id="wa" target="_blank" rel="noopener" href="#">Chamar um amigo</a>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+  <button class="reopen" id="reopen" type="button">Ver a capa de novo</button>
   <footer>Congregação Cristã no Brasil · Sorocaba</footer>
 </main>
 
 <script>
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cover = document.getElementById('cover');
+  function store(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
 
-  /* ---- Countdown ---- */
+  /* ---- Capa ---- */
+  document.body.classList.add('locked');
+  function openCard(){
+    cover.classList.add('gone'); document.body.classList.remove('locked');
+    window.scrollTo(0,0);
+    if(!reduce) setTimeout(function(){ burst(innerWidth/2, innerHeight*.25, 90); }, 450);
+  }
+  document.getElementById('open').addEventListener('click', openCard);
+  document.getElementById('reopen').addEventListener('click', function(){
+    cover.classList.remove('gone'); document.body.classList.add('locked');
+  });
+
+  /* ---- Contagem ---- */
   var target = new Date('2026-12-12T19:30:00-03:00').getTime();
-  var el = {d:cd('d'),h:cd('h'),m:cd('m'),s:cd('s')};
-  function cd(k){return document.getElementById('cd-'+k)}
-  function pad(n){return String(n).padStart(2,'0')}
-  function tick(){
+  function $(id){ return document.getElementById(id); }
+  function pad(n){ return String(n).padStart(2,'0'); }
+  (function tick(){
     var diff = target - Date.now();
     if(diff <= 0){
-      document.getElementById('count').hidden = true;
-      var done = document.getElementById('count-done'); done.hidden = false;
-      done.textContent = diff > -3*3600e3 ? 'É hoje! Já começou 🎉' : 'Esse culto já aconteceu. Deus abençoe!';
+      $('count').hidden = true; $('done').hidden = false;
+      $('done').textContent = diff > -3*3600e3 ? 'É hoje! Já começou 🎉' : 'Esse culto já aconteceu. Deus abençoe!';
       return;
     }
     var s = Math.floor(diff/1000);
-    el.d.textContent = Math.floor(s/86400);
-    el.h.textContent = pad(Math.floor(s%86400/3600));
-    el.m.textContent = pad(Math.floor(s%3600/60));
-    el.s.textContent = pad(s%60);
+    $('cd-d').textContent = Math.floor(s/86400);
+    $('cd-h').textContent = Math.floor(s%86400/3600);
+    $('cd-m').textContent = Math.floor(s%3600/60);
+    $('cd-s').textContent = s%60;
     setTimeout(tick, 1000 - Date.now()%1000);
-  }
-  tick();
+  })();
 
-  /* ---- Parallax da foto ---- */
-  var hero = document.getElementById('hero'), photo = document.getElementById('photo');
-  if(!reduce){
-    hero.addEventListener('pointermove', function(e){
-      if(e.pointerType !== 'mouse') return;
-      var r = hero.getBoundingClientRect();
-      var x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-      photo.style.transform = 'scale(1.06) translate('+(-x*14)+'px,'+(-y*14)+'px)';
-    });
-    hero.addEventListener('pointerleave', function(){ photo.style.transform = ''; });
+  /* ---- Eu vou! ---- */
+  var nome = $('nome'), thanks = $('thanks');
+  function confirmed(n){
+    thanks.textContent = n ? 'Oba, ' + n + '! Te esperamos lá 🙌' : 'Oba! Te esperamos lá 🙌';
+    $('yes').textContent = 'Presença confirmada ✓';
   }
-
-  /* ---- Figurinhas arrastáveis ---- */
-  document.querySelectorAll('.sticker').forEach(function(s){
-    var sx, sy, ox, oy, id = null;
-    s.addEventListener('pointerdown', function(e){
-      id = e.pointerId; s.setPointerCapture(id); s.classList.add('drag');
-      var r = hero.getBoundingClientRect();
-      sx = e.clientX; sy = e.clientY; ox = s.offsetLeft; oy = s.offsetTop;
-      s.style.zIndex = 4;
-    });
-    s.addEventListener('pointermove', function(e){
-      if(e.pointerId !== id) return;
-      var W = hero.clientWidth, H = hero.clientHeight;
-      var nx = Math.max(-s.offsetWidth*.3, Math.min(W - s.offsetWidth*.7, ox + e.clientX - sx));
-      var ny = Math.max(-s.offsetHeight*.3, Math.min(H - s.offsetHeight*.7, oy + e.clientY - sy));
-      s.style.left = (nx/W*100)+'%'; s.style.top = (ny/H*100)+'%';
-    });
-    function end(){ id = null; s.classList.remove('drag'); s.style.zIndex = 3; }
-    s.addEventListener('pointerup', end); s.addEventListener('pointercancel', end);
-    s.addEventListener('keydown', function(e){
-      var d = {ArrowLeft:[-2,0],ArrowRight:[2,0],ArrowUp:[0,-2],ArrowDown:[0,2]}[e.key];
-      if(!d) return; e.preventDefault();
-      s.style.left = (s.offsetLeft/hero.clientWidth*100 + d[0])+'%';
-      s.style.top = (s.offsetTop/hero.clientHeight*100 + d[1])+'%';
-    });
+  var saved = store('culto-jovens-nome');
+  if(saved !== null){ nome.value = saved; confirmed(saved); }
+  $('rsvp').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = nome.value.trim().split(/\s+/)[0] || '';
+    store('culto-jovens-nome', n); confirmed(n);
+    if(!reduce){ var r = $('yes').getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, 150); }
   });
 
-  /* ---- Copiar ---- */
-  var toast = document.getElementById('toast'), tt;
-  function say(t){ toast.textContent = t; clearTimeout(tt); tt = setTimeout(function(){toast.textContent=''}, 2600); }
-  function copy(text, ok, fallbackEl){
-    var p = navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(text) : Promise.reject();
-    p.then(function(){ say(ok); }, function(){
-      if(fallbackEl){ var r = document.createRange(); r.selectNodeContents(fallbackEl); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-      say('Selecionei o texto, é só copiar.');
-    });
-  }
-  var addr = document.getElementById('addr');
-  document.getElementById('copy-addr').addEventListener('click', function(){ copy(addr.textContent, 'Endereço copiado ✓', addr); });
+  /* ---- Chamar um amigo ---- */
+  var invite = '✨ CULTO PARA JOVENS ✨\n📅 Sábado, 12/12/2026 às 19h30\n📍 CCB Ipanema das Pedras\nRua Laura Maiello Kook, 10 – Jardim Novo Mundo, Sorocaba\n\n"Lembra-te do teu Criador nos dias da tua mocidade..." Eclesiastes 12:1\n\nVem com a gente! 🙌';
+  var link = /^https?:/.test(location.href) && !/claude\.ai|claudeusercontent/.test(location.host) ? '\n' + location.href.split('#')[0].split('?')[0] : '';
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite + link);
 
-  var invite = '✨ CULTO PARA JOVENS ✨\n📅 Sábado, 12/12/2026 às 19h30\n📍 CCB Ipanema das Pedras\nRua Laura Maiello Kook, 10 – Jardim Novo Mundo, Sorocaba\n\n"Lembra-te do teu Criador nos dias da tua mocidade..." Eclesiastes 12:1\n\nBora? 🙌';
-  document.getElementById('wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite);
-  document.getElementById('copy-inv').addEventListener('click', function(){ copy(invite, 'Convite copiado ✓ cola no grupo!', null); });
-
-  /* ---- Eu vou! + confete ---- */
-  var go = document.getElementById('go'), msg = document.getElementById('go-msg');
-  function setGo(on){
-    go.classList.toggle('on', on); go.setAttribute('aria-pressed', on);
-    go.textContent = on ? 'Presença confirmada ✓' : 'Eu vou! 🙌';
-    msg.textContent = on ? 'Te esperamos lá! Agora chama a galera 👇' : 'Toca aí pra confirmar e chama a galera.';
-  }
-  try{ if(localStorage.getItem('culto-jovens-vou') === '1') setGo(true); }catch(e){}
-  go.addEventListener('click', function(){
-    var on = !go.classList.contains('on'); setGo(on);
-    try{ localStorage.setItem('culto-jovens-vou', on ? '1' : '0'); }catch(e){}
-    if(on && !reduce){ var r = go.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2); }
-  });
-
-  var cv = document.getElementById('fx'), cx = cv.getContext('2d'), parts = [], raf = null;
-  var colors = ['#ffd43b','#ff4fa0','#ffffff','#3d7bff'];
-  function burst(x, y){
+  /* ---- Confete ---- */
+  var cv = $('fx'), cx = cv.getContext('2d'), parts = [], raf = null;
+  var colors = ['#ffd83d','#ff3d9a','#ffffff','#5b8cff'];
+  function burst(x, y, n){
     var dpr = devicePixelRatio || 1; cv.width = innerWidth*dpr; cv.height = innerHeight*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
-    for(var i=0;i<140;i++){
+    for(var i=0;i<n;i++){
       var a = Math.random()*Math.PI*2, v = 4 + Math.random()*9;
-      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v - 6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.4,
-        w:6+Math.random()*6,h:8+Math.random()*10,c:colors[i%4],life:0});
+      parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6,vr:(Math.random()-.5)*.4,w:6+Math.random()*6,h:8+Math.random()*10,c:colors[i%4],life:0});
     }
     if(!raf) raf = requestAnimationFrame(step);
   }
@@ -292,7 +237,6 @@ footer{text-align:center;font-size:12px;letter-spacing:.12em;text-transform:uppe
       cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life*.15))); cx.restore();
     });
     raf = parts.length ? requestAnimationFrame(step) : null;
-    if(!raf) cx.clearRect(0,0,innerWidth,innerHeight);
   }
 })();
 </script>
